@@ -1,0 +1,44 @@
+/* ============================================================
+   工具箱 · 高速上注文件预处理（upload.html）专属样式
+   ============================================================ */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--warn-soft);
+  border: 1px solid #efdcb0;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #7a4c09;
+  margin-bottom: 18px;
+}
+.notice svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--warn); }
+
+/* 输入块内的两个按钮 */
+.d-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.d-btns .btn { flex: 1 1 auto; }
+@media (max-width: 480px) {
+  .d-btns { flex-direction: column; }
+  .d-btns .btn { width: 100%; }
+}
+
+/* 结果统计条 */
+.result-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  margin-top: 18px;
+}
+.result-summary .stat { display: flex; align-items: baseline; gap: 6px; }
+.result-summary .stat b { font-size: 22px; font-weight: 800; color: var(--brand); }
+.result-summary .stat span { font-size: 12px; color: var(--ink-3); }

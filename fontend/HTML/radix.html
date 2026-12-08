@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>进制转换 - 工具箱</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230e7490'/%3E%3Cpath d='M6 15l4-8 3 5 2-3 3 6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/tool.css">
+  <link rel="stylesheet" href="../CSS/radix.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="back-link" href="index.html">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      返回工具箱
+    </a>
+    <span class="crumb">进制转换</span>
+  </header>
+
+  <main class="wrap">
+
+    <section class="tool-hero">
+      <h1>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></svg>
+        进制转换
+      </h1>
+      <p>在二进制、八进制、十进制、十六进制之间实时互转。支持大整数、0x / 0b / 0o 前缀与空格分隔，转换在本机浏览器内完成。</p>
+    </section>
+
+    <section class="card panel">
+      <div class="card-head">
+        <h2>输入数值</h2>
+        <span class="hint">输入即转换，无需点击按钮</span>
+      </div>
+      <div class="card-body">
+        <div class="radix-input-row">
+          <div class="field">
+            <label for="srcBase">输入进制</label>
+            <select id="srcBase">
+              <option value="auto">自动识别</option>
+              <option value="2">二进制 (2)</option>
+              <option value="8">八进制 (8)</option>
+              <option value="10">十进制 (10)</option>
+              <option value="16">十六进制 (16)</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label for="valueInput">数值</label>
+            <input type="text" id="valueInput" value="0x1ACFFC1D" spellcheck="false"
+                   placeholder="例如：0x1ACFFC1D、0b1010、768468" autocomplete="off">
+          </div>
+          <button class="btn ghost" id="clearBtn">清空</button>
+        </div>
+
+        <div class="radix-hint" id="inputHint"></div>
+
+        <div class="chip-row">
+          <span class="chip-label">示例：</span>
+          <button class="chip" data-v="0x1ACFFC1D">0x1ACFFC1D</button>
+          <button class="chip" data-v="0b00101001">0b00101001</button>
+          <button class="chip" data-v="0x00161001">0x00161001</button>
+          <button class="chip" data-v="768468">768468</button>
+          <button class="chip" data-v="0o755">0o755</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="card-head">
+        <h2>转换结果</h2>
+        <span class="hint" id="resultHint">—</span>
+      </div>
+      <div class="card-body">
+        <div class="radix-meta" style="margin-bottom:12px">
+          <span class="badge brand" id="bitBadge">0 位</span>
+          <span class="badge" id="byteBadge">0 字节</span>
+          <span id="autoBaseHint"></span>
+        </div>
+
+        <div class="radix-results">
+          <div class="radix-row">
+            <div class="tag">二进制<small>BIN · 2</small></div>
+            <div class="out" id="outBin">—</div>
+            <button class="copy-btn" data-copy="" disabled>复制</button>
+          </div>
+          <div class="radix-row">
+            <div class="tag">八进制<small>OCT · 8</small></div>
+            <div class="out" id="outOct">—</div>
+            <button class="copy-btn" data-copy="" disabled>复制</button>
+          </div>
+          <div class="radix-row">
+            <div class="tag">十进制<small>DEC · 10</small></div>
+            <div class="out" id="outDec">—</div>
+            <button class="copy-btn" data-copy="" disabled>复制</button>
+          </div>
+          <div class="radix-row hex">
+            <div class="tag">十六进制<small>HEX · 16</small></div>
+            <div class="out" id="outHex">—</div>
+            <button class="copy-btn" data-copy="" disabled>复制</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">工具箱 · 进制转换</footer>
+
+  <script src="../JS/main.js"></script>
+  <script src="../JS/radix.js"></script>
+</body>
+</html>

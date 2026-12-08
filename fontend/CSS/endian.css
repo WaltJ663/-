@@ -1,0 +1,212 @@
+/* ============================================================
+   大小端转换 · 页面样式
+   ============================================================ */
+
+.endian-input {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: .3px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.endian-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.endian-controls .field { margin-bottom: 0; min-width: 150px; }
+.endian-controls select { width: 100%; }
+
+.endian-checks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.endian-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.endian-checks input { width: 16px; height: 16px; accent-color: var(--brand); }
+
+.endian-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+#resultCard { scroll-margin-top: 76px; }
+
+.endian-output {
+  background: #0f1a24;
+  color: #d8e6ee;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: .5px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  word-break: break-all;
+  min-height: 62px;
+}
+.endian-output .label {
+  display: block;
+  font-size: 11px;
+  color: #8ab7d9;
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+.endian-output .empty { color: #6f8596; }
+
+.endian-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.copy-btn:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+
+/* ---------- 分组表 ---------- */
+.endian-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-top: 16px;
+}
+table.endian-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.endian-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+table.endian-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+table.endian-table tr:last-child td { border-bottom: none; }
+table.endian-table td.idx { color: var(--ink-3); }
+table.endian-table td.after { color: var(--brand-deep); font-weight: 600; }
+table.endian-table td.dec { color: var(--ink-2); }
+table.endian-table .copy-btn { margin-left: 8px; }
+
+/* ---------- 解释区 ---------- */
+.endian-explain p {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+.endian-explain strong { color: var(--ink); }
+
+.endian-diagram {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+.endian-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+.endian-row:last-child { margin-bottom: 0; }
+.endian-row .row-label {
+  width: 92px;
+  flex: 0 0 92px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.endian-cell {
+  width: 54px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  position: relative;
+}
+.endian-cell.be { border-color: #b9d9df; background: #eef8fa; color: var(--brand-deep); }
+.endian-cell.le { border-color: #cfe3cd; background: #f1f8ef; color: #2f6b35; }
+.endian-addr {
+  width: 54px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.endian-addr-row { margin-bottom: 6px; }
+.endian-addr-row .row-label { font-size: 11px; font-weight: 500; color: var(--ink-3); }
+
+.endian-tip {
+  border-left: 3px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 14px;
+}
+.endian-tip a { color: var(--brand-deep); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .endian-controls .field { min-width: 100%; }
+  .endian-row .row-label { width: 70px; flex-basis: 70px; }
+  .endian-cell, .endian-addr { width: 44px; height: 34px; font-size: 12px; }
+}

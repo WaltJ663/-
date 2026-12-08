@@ -1,0 +1,131 @@
+/* ============================================================
+   工具箱 · 轨道下载工具（orbit.html）专属样式
+   ============================================================ */
+
+/* ---------- 输入行 ---------- */
+.query-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.query-row input {
+  flex: 1 1 320px;
+  font-family: var(--font-mono);
+}
+.query-row .btn { flex: none; }
+@media (max-width: 480px) {
+  .query-row { flex-direction: column; }
+  .query-row .btn { width: 100%; }
+}
+
+/* ---------- 数据来源组 ---------- */
+.group-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.group-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.group-line select { width: auto; min-width: 240px; flex: 1 1 240px; }
+
+/* ---------- 常用卫星 chips ---------- */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chip-label { font-size: 12px; color: var(--ink-3); }
+.chip {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s ease;
+  font-family: inherit;
+}
+.chip:hover { border-color: var(--brand); color: var(--brand); }
+.chip.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+
+/* ---------- 提示行 ---------- */
+.hint-line { margin-top: 12px; font-size: 12px; color: var(--ink-3); min-height: 18px; }
+.hint-line.err { color: var(--danger); }
+.hint-line.ok { color: var(--ok); }
+
+/* ---------- 单条卫星结果 ---------- */
+.tle-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.tle-item:last-child { margin-bottom: 0; }
+
+.tle-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.tle-head .tle-name { font-weight: 700; color: var(--brand); font-size: 14px; }
+.tle-head .tle-norad { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
+
+.tle-body { padding: 12px 16px; }
+.tle-raw {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: #0f1a24;
+  color: #d8e6ee;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin-bottom: 12px;
+}
+
+/* 解析后的轨道参数网格 */
+.orbit-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.orbit-meta .kv {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+.orbit-meta .kv b {
+  display: block;
+  font-size: 14px;
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  word-break: break-all;
+}
+.orbit-meta .kv span { font-size: 11px; color: var(--ink-3); }
+
+/* ---------- 8104 星轨道数据模块 ---------- */
+.orbit-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.orbit-links .btn { flex: none; text-decoration: none; }
+.links-note { font-size: 12px; color: var(--ink-3); }
+
+/* 获取中状态 */
+.busy { opacity: .6; pointer-events: none; }

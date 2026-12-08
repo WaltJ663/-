@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16进制寄存器码组反转工具</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.1),
+                        0 2px 8px rgba(0, 0, 0, 0.04);
+            padding: 36px 32px 32px;
+            max-width: 520px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+        label {
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.92rem;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+        }
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', monospace;
+            font-size: 1.12rem;
+            color: #1e293b;
+            background: #ffffff;
+            transition: 0.15s;
+            outline: none;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .field {
+            margin-bottom: 22px;
+        }
+        .field:last-of-type {
+            margin-bottom: 0;
+        }
+        /* 虚拟键盘 */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 26px 0 22px;
+        }
+        .key {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 12px;
+            padding: 17px 0;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.1s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            line-height: 1;
+            text-align: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .key:hover {
+            background: #e2e8f0;
+            color: #475569;
+        }
+        .key:active {
+            background: #cbd5e1;
+            color: #334155;
+            transform: scale(0.97);
+            box-shadow: none;
+        }
+        /* 按钮行 */
+        .actions {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s ease;
+            flex: 1;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px -1px rgba(0, 0, 0, 0.06);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-clear {
+            background: #f87171;
+            color: #ffffff;
+        }
+        .btn-clear:hover {
+            background: #ef4444;
+            box-shadow: 0 4px 12px -2px rgba(239, 68, 68, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-clear:active {
+            transform: translateY(1px) scale(0.99);
+            box-shadow: none;
+        }
+        .btn-delete {
+            background: #fbbf24;
+            color: #ffffff;
+        }
+        .btn-delete:hover {
+            background: #f59e0b;
+            box-shadow: 0 4px 12px -2px rgba(245, 158, 11, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-delete:active {
+            transform: translateY(1px) scale(0.99);
+            box-shadow: none;
+        }
+        .btn-reverse {
+            background: #3b82f6;
+            color: #ffffff;
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 1.08rem;
+            margin-bottom: 24px;
+            border-radius: 14px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px -2px rgba(59, 130, 246, 0.35);
+        }
+        .btn-reverse:hover {
+            background: #2563eb;
+            box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.5);
+            transform: translateY(-1px);
+        }
+        .btn-reverse:active {
+            transform: translateY(1px) scale(0.99);
+            box-shadow: none;
+        }
+        /* 结果区域 */
+        .result-box {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border: 1.5px solid #f1f5f9;
+            min-height: 68px;
+        }
+        .result-label {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.95rem;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+        .result-value {
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #d6336c;
+            letter-spacing: 1px;
+            word-break: break-all;
+            flex: 1;
+            text-align: right;
+            line-height: 1.3;
+        }
+        .error-msg {
+            color: #d6336c;
+            background: #fff0f6;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            margin-top: 14px;
+            display: none;
+            border: 1px solid #fcc2d7;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+        .hint {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 6px;
+            letter-spacing: 0.2px;
+            font-weight: 500;
+        }
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 20px 24px;
+                border-radius: 16px;
+            }
+            h1 {
+                font-size: 1.4rem;
+                margin-bottom: 24px;
+            }
+            .key {
+                padding: 14px 0;
+                font-size: 1.15rem;
+            }
+            .btn {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+            .btn-reverse {
+                padding: 16px 20px;
+                font-size: 1rem;
+            }
+            .result-value {
+                font-size: 1.25rem;
+            }
+            .result-box {
+                padding: 16px 18px;
+                min-height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>16进制寄存器码组反转工具</h1>
+        <div class="field">
+            <label for="regLength">寄存器长度 (bit)</label>
+            <input type="number" id="regLength" value="10" min="1" max="64" step="1">
+            <div class="hint" id="lengthHint">10 bit = 2.5 字节 (实际按 3 字节处理)</div>
+        </div>
+        <div class="field">
+            <label for="inputHex">输入码组 (16进制)</label>
+            <input type="text" id="inputHex" value="16b" placeholder="例如: 1A2B3C">
+        </div>
+        <div class="keypad" id="keypad"></div>
+        <div class="actions">
+            <button class="btn btn-clear" id="clearBtn">清空输入</button>
+            <button class="btn btn-delete" id="deleteBtn">删除</button>
+        </div>
+        <button class="btn btn-reverse" id="reverseBtn">反转计算 (正⇔反)</button>
+        <div class="result-box">
+            <span class="result-label">转换结果:</span>
+            <span class="result-value" id="resultValue">—</span>
+        </div>
+        <div id="errorMsg" class="error-msg"></div>
+    </div>
+    <script>
+        (function() {
+            const regLengthInput = document.getElementById('regLength');
+            const inputHexInput = document.getElementById('inputHex');
+            const keypad = document.getElementById('keypad');
+            const clearBtn = document.getElementById('clearBtn');
+            const deleteBtn = document.getElementById('deleteBtn');
+            const reverseBtn = document.getElementById('reverseBtn');
+            const resultValue = document.getElementById('resultValue');
+            const errorMsg = document.getElementById('errorMsg');
+            const lengthHint = document.getElementById('lengthHint');
+            const keys = ['0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F'];
+            // 初始化虚拟键盘
+            function initKeypad() {
+                keypad.innerHTML = '';
+                keys.forEach(key => {
+                    const btn = document.createElement('button');
+                    btn.className = 'key';
+                    btn.textContent = key;
+                    btn.setAttribute('data-key', key);
+                    btn.addEventListener('click', () => {
+                        const input = inputHexInput;
+                        const start = input.selectionStart;
+                        const end = input.selectionEnd;
+                        const currentValue = input.value;
+                        const newValue = currentValue.substring(0, start) + key + currentValue.substring(end);
+                        input.value = newValue;
+                        const newPos = start + key.length;
+                        input.setSelectionRange(newPos, newPos);
+                        input.focus();
+                        updateLengthHint();
+                        clearError();
+                    });
+                    keypad.appendChild(btn);
+                });
+            }
+            function showError(msg) {
+                if (msg) {
+                    errorMsg.textContent = msg;
+                    errorMsg.style.display = 'block';
+                } else {
+                    errorMsg.style.display = 'none';
+                    errorMsg.textContent = '';
+                }
+            }
+            function clearError() {
+                showError('');
+            }
+            function updateLengthHint() {
+                const bits = parseInt(regLengthInput.value, 10) || 0;
+                if (bits <= 0) {
+                    lengthHint.textContent = '请输入有效的位数';
+                    return;
+                }
+                const bytes = bits / 8;
+                if (bits % 8 === 0) {
+                    lengthHint.textContent = `${bits} bit = ${bytes} 字节`;
+                } else {
+                    const wholeBytes = Math.floor(bits / 8);
+                    const remainingBits = bits % 8;
+                    lengthHint.textContent = `${bits} bit = ${wholeBytes} 字节 + ${remainingBits} bit (实际按 ${wholeBytes + 1} 字节处理)`;
+                }
+            }
+            function sanitizeHex(str) {
+                return str.replace(/[^0-9A-Fa-f]/g, '').toUpperCase();
+            }
+            // 核心：按寄存器长度进行位反转
+            function calculateReverse() {
+                clearError();
+                const rawInput = inputHexInput.value;
+                let cleanHex = sanitizeHex(rawInput);
+                
+                if (cleanHex !== rawInput) {
+                    inputHexInput.value = cleanHex;
+                }
+                const bits = parseInt(regLengthInput.value, 10);
+                if (isNaN(bits) || bits <= 0) {
+                    showError('请输入有效的寄存器长度 (bit)');
+                    resultValue.textContent = '—';
+                    return;
+                }
+                let value = 0n;
+                if (cleanHex !== '') {
+                    try {
+                        value = BigInt('0x' + cleanHex);
+                    } catch (e) {
+                        showError('输入包含非法十六进制字符');
+                        resultValue.textContent = '—';
+                        return;
+                    }
+                }
+                // 取低 bits 位
+                const bitsBig = BigInt(bits);
+                const mask = (1n << bitsBig) - 1n;
+                let lowValue = value & mask;
+                // 位反转：第 i 位与第 (bits-1-i) 位交换
+                let reversed = 0n;
+                for (let i = 0n; i < bitsBig; i++) {
+                    if ((lowValue >> i) & 1n) {
+                        reversed |= (1n << (bitsBig - 1n - i));
+                    }
+                }
+                let resultHex = reversed.toString(16).toUpperCase();
+                if (reversed === 0n) {
+                    resultHex = '0';
+                }
+                resultValue.textContent = resultHex;
+                inputHexInput.value = cleanHex;
+                updateLengthHint();
+            }
+            function clearInput() {
+                inputHexInput.value = '';
+                resultValue.textContent = '—';
+                clearError();
+                inputHexInput.focus();
+                updateLengthHint();
+            }
+            function deleteLastChar() {
+                const input = inputHexInput;
+                const value = input.value;
+                if (value.length > 0) {
+                    input.value = value.slice(0, -1);
+                }
+                input.focus();
+                input.setSelectionRange(input.value.length, input.value.length);
+                clearError();
+                updateLengthHint();
+            }
+            inputHexInput.addEventListener('input', function() {
+                clearError();
+                updateLengthHint();
+            });
+            regLengthInput.addEventListener('input', function() {
+                updateLengthHint();
+                resultValue.textContent = '—';
+                clearError();
+            });
+            clearBtn.addEventListener('click', clearInput);
+            deleteBtn.addEventListener('click', deleteLastChar);
+            reverseBtn.addEventListener('click', calculateReverse);
+            function init() {
+                initKeypad();
+                updateLengthHint();
+                regLengthInput.value = '10';
+                inputHexInput.value = '16b';
+                resultValue.textContent = '—';
+                // 页面加载后自动执行一次反转计算，展示效果
+                setTimeout(calculateReverse, 50);
+            }
+            init();
+        })();
+    </script>
+</body>
+</html>

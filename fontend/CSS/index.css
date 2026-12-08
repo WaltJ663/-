@@ -1,0 +1,138 @@
+/* ============================================================
+   工具箱 · 主界面（index.html）专属样式
+   ============================================================ */
+
+/* ---------- Hero 区 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b5f78 0%, #0e7490 55%, #148aa5 100%);
+  border-radius: var(--radius);
+  color: #fff;
+  padding: 40px 34px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-md);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
+.hero .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: #bfe8f2;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero h1 { font-size: 28px; font-weight: 800; letter-spacing: .01em; margin-bottom: 8px; }
+.hero p { font-size: 15px; color: #d7eef4; max-width: 560px; }
+.hero .meta {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #b9e2ee;
+}
+.hero .meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hero .meta svg { width: 15px; height: 15px; }
+
+/* ---------- 工具卡片区 ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-title h2 { font-size: 16px; font-weight: 700; color: var(--ink); }
+.section-title .hint { font-size: 12px; color: var(--ink-3); }
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.tool-card.ready { cursor: pointer; }
+.tool-card.ready:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-md);
+}
+.tool-card.ready:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.tool-card .icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-soft);
+  color: var(--brand);
+  margin-bottom: 14px;
+}
+.tool-card .icon svg { width: 24px; height: 24px; }
+
+.tool-card .t-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tool-card .t-desc {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 6px;
+  flex: 1;
+}
+.tool-card .t-action {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.tool-card.ready .t-action svg { width: 14px; height: 14px; transition: transform .15s ease; }
+.tool-card.ready:hover .t-action svg { transform: translateX(3px); }
+
+/* 预留（规划中）卡片 */
+.tool-card.soon { background: var(--surface-2); border-style: dashed; cursor: default; }
+.tool-card.soon .icon { background: #eef0f3; color: var(--ink-3); }
+.tool-card.soon .t-name { color: var(--ink-3); }
+.tool-card.soon .t-action { color: var(--ink-3); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .tool-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .hero { padding: 28px 22px; }
+  .hero h1 { font-size: 22px; }
+  .tool-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大小端转换 - 工具箱</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230e7490'/%3E%3Cpath d='M6 15l4-8 3 5 2-3 3 6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/tool.css">
+  <link rel="stylesheet" href="../CSS/endian.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="back-link" href="index.html">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      返回工具箱
+    </a>
+    <span class="crumb">大小端转换</span>
+  </header>
+
+  <main class="wrap">
+
+    <section class="tool-hero">
+      <h1>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><path d="m3 8 4-4 4 4"/><path d="M17 20V4"/><path d="m13 16 4 4 4-4"/></svg>
+        大小端转换
+      </h1>
+      <p>把十六进制字节序列在大端（Big-endian）与小端（Little-endian）之间转换。可按 2 / 4 / 8 字节分组处理多值数组，转换与说明均在本机浏览器内完成。</p>
+    </section>
+
+    <section class="card panel">
+      <div class="card-head">
+        <h2>输入字节</h2>
+        <span class="hint">支持空格、换行、逗号与 0x 前缀</span>
+      </div>
+      <div class="card-body">
+        <textarea id="byteInput" class="endian-input" spellcheck="false"
+          placeholder="例如：12 34 56 78 或 0x12345678">12 34 56 78</textarea>
+
+        <div class="endian-controls">
+          <div class="field">
+            <label for="direction">转换方向</label>
+            <select id="direction">
+              <option value="be2le">大端 (BE) → 小端 (LE)</option>
+              <option value="le2be">小端 (LE) → 大端 (BE)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="groupSize">分组宽度</label>
+            <select id="groupSize">
+              <option value="auto">整体反序（不分组）</option>
+              <option value="2">2 字节 / 16 位</option>
+              <option value="4" selected>4 字节 / 32 位</option>
+              <option value="8">8 字节 / 64 位</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="outFormat">输出格式</label>
+            <select id="outFormat">
+              <option value="space" selected>空格分隔：12 34 56 78</option>
+              <option value="plain">连续：12345678</option>
+              <option value="prefix">0x 前缀：0x12 0x34 0x56 0x78</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="endian-checks">
+          <label><input type="checkbox" id="reverseGroups"> 同时反转数值顺序（多值数组）</label>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn primary" id="convertBtn">转换</button>
+          <button class="btn" id="sampleBtn">填入示例</button>
+          <button class="btn ghost" id="clearBtn">清空</button>
+          <span class="summary" id="inputHint"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card panel" id="resultCard">
+      <div class="card-head">
+        <h2>转换结果</h2>
+        <span class="hint" id="resultHint">—</span>
+      </div>
+      <div class="card-body">
+        <div class="endian-summary">
+          <span class="badge brand" id="byteBadge">0 字节</span>
+          <span class="badge" id="groupBadge">0 组</span>
+          <span class="badge" id="dirBadge">大端 → 小端</span>
+        </div>
+
+        <div class="endian-output" id="outputBox">
+          <span class="label" id="outputLabel">转换结果</span>
+          <span class="empty" id="outputText">—</span>
+        </div>
+
+        <div class="endian-actions">
+          <button class="copy-btn" id="copyBtn" disabled data-copy="">复制结果（无分隔）</button>
+          <span class="hint-line" id="warnLine"></span>
+        </div>
+
+        <div class="endian-table-wrap" id="tableWrap" hidden>
+          <table class="endian-table">
+            <thead>
+              <tr>
+                <th style="width:60px">序号</th>
+                <th>原始字节</th>
+                <th>转换后字节</th>
+                <th>转换后数值（十进制）</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card panel endian-explain">
+      <div class="card-head">
+        <h2>什么是大端和小端？</h2>
+        <span class="hint">按字节存放顺序区分</span>
+      </div>
+      <div class="card-body">
+        <p><strong>大端（Big-endian）：</strong>最高有效字节（MSB）放在最低地址，也就是“先写高字节”。</p>
+        <p><strong>小端（Little-endian）：</strong>最低有效字节（LSB）放在最低地址，也就是“先写低字节”。</p>
+        <p>以 32 位数值 <code>0x12345678</code> 为例，四个字节在内存中的顺序如下：</p>
+
+        <div class="endian-diagram">
+          <div class="endian-row endian-addr-row">
+            <span class="row-label">地址</span>
+            <span class="endian-addr">0</span>
+            <span class="endian-addr">1</span>
+            <span class="endian-addr">2</span>
+            <span class="endian-addr">3</span>
+          </div>
+          <div class="endian-row">
+            <span class="row-label">大端 BE</span>
+            <span class="endian-cell be">12</span>
+            <span class="endian-cell be">34</span>
+            <span class="endian-cell be">56</span>
+            <span class="endian-cell be">78</span>
+          </div>
+          <div class="endian-row">
+            <span class="row-label">小端 LE</span>
+            <span class="endian-cell le">78</span>
+            <span class="endian-cell le">56</span>
+            <span class="endian-cell le">34</span>
+            <span class="endian-cell le">12</span>
+          </div>
+        </div>
+
+        <p><strong>转换规则：</strong>大小端转换就是把字节顺序整体反过来。上例中 <code>12 34 56 78</code> 与 <code>78 56 34 12</code> 互为大小端。注意它<strong>不是按位反转</strong>，位反转请使用 <a href="kpcode.html">16 进制码组反转工具</a>。</p>
+        <p><strong>方向是相对的：</strong>“大端 → 小端”和“小端 → 大端”都是同一件事——按字节反序，页面上切换方向只是改变结果的标注。</p>
+
+        <div class="endian-tip">
+          常见约定：网络字节序通常是大端；x86 / ARM 通常是小端；本工具箱的 PDXP 协议头按小端解析，信源/信宿等标识在包内按代码反序存放。可以先在 <a href="pdxp.html">PDXP 协议解析</a> 中查看包内字节，再用 <a href="radix.html">进制转换</a> 核对数值。
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">工具箱 · 大小端转换</footer>
+
+  <script src="../JS/main.js"></script>
+  <script src="../JS/endian.js"></script>
+</body>
+</html>
